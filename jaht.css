@@ -1,0 +1,123 @@
+/* ===== Colours: change them here ===== */
+:root {
+  --bg:       #faf8f3;  /* off-white */
+  --title:    #0b1f3a;  /* dark navy */
+  --subtitle: #1f4068;  /* medium navy */
+  --text:     #1c2330;  /* blue-black */
+  --muted:    #4a5568;  /* slate, for small text */
+  --link:     #6299e6;  /* lighter blue */
+  --line:     #d5dbe5;
+  --head-bg:  #e8edf5;
+  --row-alt:  #f2f3f4;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0 auto;
+  max-width: 50rem;
+  padding: 1.25rem 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* grows with the screen: clamp(smallest, preferred, largest) */
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+/* ===== Titles and subtitles ===== */
+h1, h2, h3 { line-height: 1.25; margin: 1.5em 0 0.5em; }
+h1 { color: var(--title);    font-size: clamp(1.75rem, 1.4rem + 1.8vw, 2.75rem); margin-top: 0; }
+h2 { color: var(--subtitle); font-size: clamp(1.4rem, 1.2rem + 1vw, 2rem); }
+h3 { color: var(--subtitle); font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem); }
+
+/* ===== Text ===== */
+p, ul, ol { margin: 0 0 1em; }
+.text-large { font-size: 1.2em; color: var(--title); }
+.text-small { font-size: 0.875em; color: var(--muted); }
+
+/* ===== Lists and sublists ===== */
+ul, ol { padding-left: 1.25em; }
+li { margin-bottom: 0.3em; padding-left: 0.25em; }
+li > ul, li > ol { margin: 0.3em 0 0; }
+li::marker { color: var(--muted); }
+
+ul { list-style-type: "–  "; }          /* first level: dash */
+ul ul { list-style-type: "·  "; }       /* second level: dot */
+ul ul ul { list-style-type: "◦  "; }    /* third level: ring */
+
+ol { list-style-type: decimal; }
+ol ol { list-style-type: lower-alpha; }
+ol ol ol { list-style-type: lower-roman; }
+
+/* Centred lists: keeps markers next to their text */
+ul.center, ol.center, .center ul, .center ol {
+  padding-left: 0;
+  list-style-position: inside;
+}
+
+/* ===== Alignment (left is the default) ===== */
+.left   { text-align: left; }
+.center { text-align: center; }
+
+/* ===== Links ===== */
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, .table-wrap:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+img { max-width: 100%; height: auto; }
+
+/* ===== Tables ===== */
+/* Put every table inside <div class="table-wrap"> so it can scroll */
+.table-wrap {
+  overflow: auto;
+  max-height: 80vh;            /* tall tables scroll inside the box */
+  margin: 0 0 1.5em;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+th, td {
+  min-width: 5rem;             /* stops columns being squashed */
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+tr > :last-child { border-right: 0; }
+tbody tr:last-child > * { border-bottom: 0; }
+
+thead th {
+  position: sticky;            /* header stays visible while scrolling */
+  top: 0;
+  background: var(--head-bg);
+  color: var(--title);
+}
+tbody tr:nth-child(even) { background: var(--row-alt); }
+
+/* Add class="wide" to cells with a lot of text (up to about 120 words) */
+th.wide, td.wide { min-width: min(18rem, 64vw); }
+
+.center table th, .center table td { text-align: left; } /* keep long cells readable */
+
+/* ===== Printing ===== */
+@media print {
+  .table-wrap { overflow: visible; max-height: none; }
+  thead th { position: static; }
+}
